@@ -1,0 +1,83 @@
+{
+  "id": "srezai",
+  "name": "срезAI (srezai) web search",
+  "categories": [
+    "web"
+  ],
+  "activation": {
+    "onStartup": false
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "srezai",
+        "envVars": [
+          "SREZAI_API_KEY"
+        ]
+      }
+    ]
+  },
+  "uiHints": {
+    "webSearch.apiKey": {
+      "label": "srezai API key",
+      "help": "Ключ srezai (srz_live_…). Без ключа плагин не работает: у API есть пробный режим, но провайдеру нужен ключ.",
+      "sensitive": true,
+      "placeholder": "srz_live_…"
+    },
+    "webSearch.baseUrl": {
+      "label": "srezai Base URL",
+      "help": "Override for self-hosted/compatible srezai API (default https://srezai.ru)."
+    }
+  },
+  "configContracts": {
+    "secretInputs": {
+      "paths": [
+        {
+          "path": "webSearch.apiKey",
+          "expected": "string",
+          "ownerKind": "capability"
+        }
+      ]
+    }
+  },
+  "contracts": {
+    "webSearchProviders": [
+      "srezai"
+    ]
+  },
+  "configGroups": [
+    {
+      "id": "web-search",
+      "title": "Web search",
+      "order": 10,
+      "properties": [
+        "webSearch"
+      ]
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "webSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": {
+            "type": [
+              "string",
+              "object"
+            ]
+          },
+          "baseUrl": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "recommendedPrompts": [
+    "Check whether srezai web search is configured and working.",
+    "Search the Russian web with srezai and cite the sources."
+  ]
+}
