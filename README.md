@@ -9,8 +9,8 @@
 
 ```bash
 openclaw plugins install clawhub:@srezai-web-search/openclaw-plugin
-# или напрямую из npm:
-openclaw plugins install npm:@srezai-web-search/openclaw-plugin
+# или напрямую из npm (пакет без scope, тот же код):
+openclaw plugins install npm:openclaw-srezai-plugin
 ```
 
 Перезапустите Gateway после установки/обновления.
